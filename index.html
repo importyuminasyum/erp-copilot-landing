@@ -1,77 +1,64 @@
 <!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ERP Copilot — 제조 업무의 흐름을 한눈에</title>
-<meta name="description" content="도면 변경부터 출하까지, 부서별 문서 이력을 확인하고 성적서 검사와 승인 과정을 체험하세요.">
-<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="tour.css">
-<script defer src="vue.js"></script><script defer src="data.js"></script><script defer src="tour.js"></script>
-</head>
-<body id="top"><noscript>자바스크립트를 켜면 데모를 이용할 수 있습니다. <a href="demo.mp4">시연 영상 보기</a></noscript>
-<div id="app" v-cloak>
-<header><div class="wrap bar"><a class="logo" href="#top" @click="menu=false"><svg viewBox="0 0 36 36" width="35" aria-hidden="true"><path fill="#55f4dc" d="M18 1 35 10 18 19 1 10Z"/><path fill="#12bfcf" d="M1 15 18 24 35 15V21L18 30 1 21Z"/><path fill="#2588b4" d="M1 24 18 33 35 24V28L18 36 1 28Z"/></svg>ERP Copilot</a>
-<nav :class="{show:menu}" @click="menu=false"><a href="#flow" @click="choose(0)">업무 흐름</a><a href="#quality" @click="choose(1)">품질 검사</a><a href="#data">실측 데이터</a><a href="#teams">부서별 활용</a><a href="#scope">기술 소개</a></nav>
-<a class="small" href="#flow" @click="choose(0)">데모 체험 <span>↗</span></a>
-<button class="hamb" @click="menu=!menu" :aria-expanded="menu" aria-label="메뉴">{{menu?'×':'☰'}}</button></div></header>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP Copilot • 제조 문서 조회와 품질 검토</title>
+<style>
+@font-face{font-family:P;src:url('font.woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:75px}body{margin:0;background:#061421;color:#f1f7fc;font:17px P,sans-serif;letter-spacing:-.024em;word-break:keep-all;--a:#65f2dc;--line:#24394a}
+a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;letter-spacing:inherit}button{border:0;background:none;padding:0}a:hover,button:hover,button[aria-pressed=true],em,.tag{color:var(--a)}.wrap{width:min(89%,1260px);margin:auto}.bar,nav,.brand,.actions,.row,.select{display:flex;align-items:center}.bar,.row{justify-content:space-between}header{position:sticky;top:0;z-index:5;background:#061421f5;border-bottom:1px solid var(--line)}.bar{height:76px}.brand{font-size:23px;gap:10px;font-weight:750}.brand svg{width:32px}nav{gap:42px;font-size:16px;color:#cddae4}.cta,.ghost{display:inline-flex;align-items:center;justify-content:center;gap:15px;border-radius:8px;padding:0 22px;height:52px;font-weight:640;font-size:16px}.cta{color:#041b24;background:var(--a)}.cta:hover{color:#051521;background:white}.ghost{border:1px solid #426177}header .ghost{height:40px;color:var(--a);font-size:15px}
+.hero{overflow:hidden;background:radial-gradient(ellipse 45% 80% at 75% 46%,#123651,transparent)}.inner{position:relative;display:flex;align-items:center;min-height:clamp(540px,43vw,680px)}.copy{width:52%;position:relative;z-index:2;pointer-events:none}.copy a,.copy button{pointer-events:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(41px,4.45vw,68px);letter-spacing:-.055em;line-height:1.18;margin:24px 0}em{font-style:normal}.tag{font-size:15px;font-weight:620;letter-spacing:.025em}p{font-size:18px;color:#b3c8d9;line-height:1.7}.actions{gap:12px;margin-top:35px}.art{width:66%;position:absolute;right:-9%;text-align:center}.art canvas{width:100%;display:block;aspect-ratio:960/680;cursor:grab;touch-action:pan-y;mask-image:radial-gradient(ellipse 58% 60%,#000 68%,transparent 98%)}.art canvas:active{cursor:grabbing}.legend{position:absolute;bottom:7%;width:100%;display:flex;align-items:center;justify-content:center;gap:14px;font-size:13px;color:#9bb5ca}.legend button{padding:6px 10px;border:1px solid #3b586d;border-radius:6px}
+section{border-top:1px solid var(--line);padding:88px 0}#teams{padding-top:32px}.select{gap:30px}.select button{padding:12px 3px;font-weight:600;color:#acc2d3;border-bottom:2px solid transparent}.select button[aria-pressed=true]{border-color:var(--a);color:var(--a)}.answer,.features{display:grid;gap:40px}.answer{grid-template-columns:1.1fr 1fr;padding:36px 0 0}.answer h2{font-size:clamp(24px,2.3vw,35px);line-height:1.3}.features{grid-template-columns:repeat(3,1fr);margin-top:44px}.features article{border-top:1px solid #466076;padding:22px 0}h2{font-size:clamp(31px,3.2vw,46px);letter-spacing:-.045em;margin-top:14px}h3{font-size:24px;margin-bottom:12px}.features p,details p{font-size:17px}.features small{color:var(--a);display:block;margin-bottom:16px}details{border-bottom:1px solid var(--line);padding:22px 0}summary{cursor:pointer;font-size:21px;font-weight:600}details p{margin-top:13px;max-width:880px}details a{text-decoration:underline;color:var(--a)}footer{padding:26px 0 55px;color:#aec2d2;border-top:1px solid var(--line)}dialog{width:min(94vw,1100px);padding:16px;background:#071b2b;color:white;border:1px solid var(--line);border-radius:12px}dialog::backdrop{background:#010810da}video{display:block;width:100%;max-height:76vh;margin-top:14px}
+@media(max-width:960px){nav{gap:18px;font-size:14px}.copy p{font-size:16px}.cta,.ghost{font-size:14px;padding:0 16px}.inner{min-height:490px}.legend{bottom:1%}.select{gap:16px}}
+@media(max-width:800px){.bar{height:62px}nav{display:none}.brand{font-size:19px}.brand svg{width:26px}header .ghost{height:34px;font-size:13px}.inner{display:block}.copy{padding-top:52px;width:100%;text-align:center}h1{font-size:clamp(32px,8.1vw,53px);margin:17px 0}.copy p{font-size:15px}.actions{justify-content:center;margin-top:22px;gap:7px}.cta,.ghost{font-size:14px;padding:0 12px;height:44px;gap:6px}.art{position:relative;right:auto;width:122%;margin:-2% -11% 1%}.legend{bottom:2%;font-size:11px}.hero{background:radial-gradient(ellipse 66% 43% at 50% 74%,#123651,transparent)}section{padding:50px 0}#teams .row{display:block}.select{justify-content:space-between;gap:2px;margin-top:10px}.select button{font-size:15px}.answer,.features{grid-template-columns:1fr;gap:12px;padding-top:16px}p,.features p,details p{font-size:16px}.features{margin-top:12px}.features article{padding:17px 0}h3,summary{font-size:20px}.tag{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.gallery{display:grid;grid-template-columns:30% 1fr;gap:5%;margin-top:42px;align-items:center}.choices button{display:block;text-align:left;border-left:3px solid #294054;padding:18px 20px;width:100%}.choices button[aria-pressed=true]{border-color:var(--a);background:linear-gradient(90deg,#0d303e,transparent)}.choices b{font-size:22px}.choices span{display:block;font-size:16px;line-height:1.6;color:#b3c8d9;margin-top:8px}.preview{min-width:0}#expand{display:block;width:100%;background:#10283c;border-radius:12px;overflow:hidden;cursor:zoom-in}#expand img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}.preview .row{font-size:14px;color:#adc5d6;margin-top:14px}#zoom{color:var(--a)}.scroll{overflow:auto;max-height:75vh;margin-top:16px}.scroll img{display:block;margin:auto;width:100%;min-width:990px}#light{width:min(96vw,1410px)}#light img[alt="품질 검사"]{min-width:580px;max-width:880px}
+@media(max-width:800px){.gallery{display:block;margin-top:22px}.choices{margin-bottom:20px}.choices button{padding:10px 14px}.choices b{font-size:18px}.choices button[aria-pressed=false] span{display:none}.preview .row{font-size:12px}h1{font-size:min(7.85vw,52px)}.copy p{font-size:min(3.8vw,16px)}.actions>*{font-size:13px;padding:0 9px}.legend{gap:6px}}
+</style></head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="#55f4dc" d="M18 1 35 10 18 19 1 10Z"/><path fill="#12bfcf" d="M1 15 18 24 35 15V21L18 30 1 21Z"/><path fill="#2588b4" d="M1 24 18 33 35 24V28L18 36 1 28Z"/></svg>ERP Copilot</a><nav><a href="#product">제품 화면</a><a href="#teams">부서별 활용</a><a href="#scope">도입 안내</a></nav><button class="ghost play">▶ 소개 영상</button></div></header>
 <main>
-<div class="hero"><div class="wrap intro">
-<div class="copy"><div class="eyebrow"><i></i> ERPNext 연동 · 제조 업무 지원</div>
-<h1>설계부터 출하까지,<br><em>한눈에 보이는 ERP</em></h1>
-<p>도면이 바뀐 뒤 어떤 제품에 적용됐을까요?<br>생산 기록과 검사 성적서, 출하 전표를 한곳에서 확인하세요.</p>
-<div class="row"><a class="primary" href="#flow" @click="choose(0)">직접 체험하기 <span>→</span></a>
-<button class="outline" @click="movie"><svg width="17" height="17" viewBox="0 0 20 20"><path d="M4 2 18 10 4 18Z" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round"/></svg>시연 영상 보기</button></div>
-</div>
-<div class="machine"><img src="arm.webp" alt="공정별 체험으로 연결되는 산업용 로봇 일러스트" fetchpriority="high">
-<a href="#flow" class="tag t1" @click="choose(0)"><i></i>도면 이력 <b>JM-3</b></a>
-<a href="#quality" class="tag t2" @click="choose(1)"><i></i>성적서 검사 <b>RD-80</b></a>
-</div></div>
-<div class="wrap rail"><a v-for="(item,j) in features" :href="['#flow','#quality','#data'][j]" @click="j<2 && choose(j)">
-<svg viewBox="0 0 32 32" width="31" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path :d="item[2]"/></svg>
-<div><strong>{{item[0]}}</strong><small>{{item[1]}}</small></div><span>↗</span></a></div>
-</div>
-<section class="wrap" id="flow"><div id="quality"></div><div id="agent"></div>
-<div class="kicker">01 &nbsp; / &nbsp; INTERACTIVE DEMO</div><h2>문서를 따라가면 원인이 보입니다</h2>
-<p>두 가지 가상 사례를 직접 확인하세요. 이 체험에서 실제 ERP 기록은 바뀌지 않습니다.</p>
-<div class="tabs"><button v-for="(t,j) in ['JM-3 도면 추적','RD-80 성적서 검사']" :aria-pressed="mode===j" @click="choose(j)">{{t}}</button></div>
-<div class="box" v-if="!mode">
-<div class="between"><h3>JM-3 · 설계 변경 이력</h3><div class="tabs compact"><button v-for="n in [2,3]" :aria-pressed="dim===n" @click="dim=n">{{n}}D</button></div></div>
-<div class="scene" :class="{iso:dim===3}"><div class="path" :style="dim===3?{transform:'rotateX(45deg) rotateZ('+angle+'deg)'}:{}">
-<button v-for="(s,j) in steps" :class="{active:step===j}" @click="step=j"><small>0{{j+1}} · {{s[0]}}</small>{{s[1]}}</button>
-</div></div>
-<label v-if="dim===3">흐름도 회전 <input type="range" min="-22" max="22" v-model="angle"></label>
-<p class="note" aria-live="polite">{{steps[step][2]}}</p>
-<div class="split">
-<div><h4>생산 건 선택</h4><button class="lot" v-for="(l,j) in lots" :aria-pressed="lot===j" @click="lot=j;step=3">SIM-JM-0{{j+1}} <span>{{l[0]}}</span><b :class="{warn:j===1}">{{j===1?'미적용':'적용'}}</b></button></div>
-<div class="answer"><small>✧ &nbsp; AI 에이전트 · 예시 답변</small><h3>{{lot===1?'이전 도면으로 생산됐습니다.':'변경 도면이 적용됐습니다.'}}</h3><p>생산 당시 기준은 Rev B입니다. SIM-JM-0{{lot+1}}의 작업 기록에는 {{lots[lot][0]}}가 남아 있습니다.</p><strong>{{lot===1?'출하 미확인 · 영업팀에 전표 확인 요청':'출하 고객 · '+lots[lot][1]}}</strong></div></div>
-</div>
-<div v-else class="box"><div class="between"><h3>QC-2412-003 · 재검사 성적서</h3><button class="link" @click="reset">초기화 ↺</button></div>
-<p>LOT R-2411-07 · 예제 측정값을 바꿔 판정 결과를 확인하세요.</p>
-<div class="split"><div><label v-for="(name,j) in ['백래시','로스트 모션']" class="measure">{{name}} <input type="number" min="0" step="any" :disabled="stage>0" v-model.number="values[j]"><b :class="{warn:!valid(j)||values[j]>1}">{{!valid(j)?'값 확인':values[j]>1?'불합격':'합격'}}</b></label><small>합격 기준 · 각 항목 1.0 arcmin 이하</small></div>
-<div class="answer" aria-live="polite"><small>모의 승인 · {{['품질 등록자','품질 승인자','검토 완료'][stage]}}</small><h3>{{['검사 기록을 요청하세요','다른 담당자가 검토합니다','품질검사 초안 생성 예시'][stage]}}</h3><p>{{!ready?'0 이상인 측정값을 입력하세요.':values.some(v=>v>1)?'불합격 기록을 남기고 같은 LOT의 사용 이력을 확인하세요. 등록 승인은 입고 승인을 의미하지 않습니다.':'두 측정값 모두 기준 안에 있습니다.'}}</p>
-<button class="primary" :disabled="!ready" @click="stage===2?reset():stage++">{{['등록 검토 요청','모의 승인','다시 체험하기'][stage]}}</button></div></div></div>
-<div class="between shots"><h3>실제 프로젝트 화면</h3><button class="link" @click="movie">▷ &nbsp; 전체 영상 보기</button></div>
-<div class="gallery"><button v-for="(s,j) in shots" @click="openShot(j)"><img :src="s[0]+'.png'" loading="lazy" :alt="s[1]">{{s[1]}} ↗</button></div>
-</section>
-<section class="wrap" id="data"><div class="kicker">02 &nbsp; / &nbsp; NIST · MTC</div><h2>제조 실측 데이터 탐색</h2>
-<p>검사 그룹 118개의 측정값 4,229건입니다. 원본 불합격 154건과 합격 중 공차 재검토 76건을 구분했습니다.</p>
-<div class="box"><div class="filters">
-<input type="search" aria-label="측정 항목 검색" placeholder="부품명, 검사 항목, 시리얼 검색" v-model.trim="query">
-<select aria-label="부품" v-model="part"><option value="">전체 부품</option><option v-for="s in parts">{{s}}</option></select>
-<select aria-label="판정" v-model="status"><option value="">전체 판정</option><option value="FAIL">불합격</option><option value="PASS">합격 전체</option><option value="check">공차 재검토</option></select></div>
-<div class="scroll"><table><thead><tr><th>부품</th><th>검사 항목</th><th>목표값</th><th>측정값</th><th>원본 판정</th><th>근거</th></tr></thead><tbody>
-<tr v-for="r in filtered.slice(page*7,page*7+7)"><td>{{r[0]}}</td><td>{{r[1]}}</td><td>{{r[2]??'—'}}</td><td>{{r[3]??'—'}}</td><td :class="{warn:r[4]==='FAIL'}">{{r[4]==='FAIL'?'불합격':r[5]?'합격 · 재검토':'합격'}}</td><td><button class="link" @click="view(r)">상세 ↗</button></td></tr></tbody></table></div>
-<p v-if="!filtered.length">일치하는 항목이 없습니다. <button class="link" @click="query=part=status=''">필터 해제</button></p>
-<div class="between pager"><small>검색 결과 {{filtered.length.toLocaleString()}}건</small><div><button :disabled="!page" @click="page--">이전</button> {{page+1}} / {{Math.ceil(filtered.length/7)||1}} <button :disabled="(page+1)*7>=filtered.length" @click="page++">다음</button></div></div></div>
-<p class="source">출처 &nbsp; <a href="https://doi.org/10.18434/T4/1503154">NIST Digital Thread Box ↗</a>　<a href="https://nvlpubs.nist.gov/nistpubs/jres/124/jres.124.004.pdf">연구 논문 ↗</a>　위 가상 사례와 별개의 자료입니다.</p></section>
-<section class="wrap" id="teams"><div class="kicker">03 &nbsp; / &nbsp; TEAMS</div><h2>부서별 업무와 근거 문서</h2><div class="teams"><article v-for="t in teams"><small>{{t[0]}}</small><h3>{{t[1]}}</h3><p>{{t[2]}}</p></article></div></section>
-<section class="wrap" id="scope"><div class="kicker">04 &nbsp; / &nbsp; TECHNOLOGY</div><h2>기존 ERP와 어떻게 연결되나요?</h2>
-<details v-for="t in faq"><summary>{{t[0]}}</summary><p>{{t[1]}}</p></details>
-<a v-if="portal" class="primary" :href="portal">전용 포털 열기 ↗</a>
-</section>
-</main><footer><div class="wrap between"><strong>ERP Copilot</strong><a href="#top">맨 위로 ↑</a></div></footer>
-<dialog ref="modal" aria-label="상세 보기" @close="popup=''" @click.self="$refs.modal.close()"><div class="modalbody"><div class="between"><strong>{{popup==='video'?'ERP Copilot · 전용 환경 시연':popup==='shot'?shots[shot][1]:'측정 근거'}}</strong><button @click="$refs.modal.close()" aria-label="닫기">×</button></div>
-<video v-if="popup==='video'" src="demo.mp4" controls playsinline autoplay muted></video>
-<template v-if="popup==='shot'"><img :src="shots[shot][0]+'.png'" :alt="shots[shot][1]"><div class="between"><button @click="shot=(shot+shots.length-1)%shots.length">← 이전</button>{{shot+1}} / {{shots.length}}<button @click="shot=(shot+1)%shots.length">다음 →</button></div></template>
-<div v-if="popup==='record'" class="record"><h3>{{record[0]}} · {{record[1]}}</h3><p>검사 그룹 {{record[7]}} · 시리얼 {{record[8]||'미기재'}}</p><p>목표값 {{record[2]??'—'}} · 측정값 {{record[3]??'—'}}<br>{{record[12]==='true'?'한계값':'공차 편차'}} {{record[10]??'—'}} ~ {{record[11]??'—'}}</p><p>원본 판정 {{record[4]}} {{record[5]?'· 공차 재검토 필요':''}}</p><small>{{record[9]}}</small></div>
-</div></dialog>
-</div></body></html>
+<div class="hero"><div class="wrap inner"><div class="copy"><div class="tag">ERPNext 연동 · 제조업 문서 관리</div>
+<h1>도면부터 출하 이력까지,<br><em>질문 하나로 연결하세요.</em></h1>
+<p>ERP Copilot에 품번을 물어보세요.<br>AI가 ERPNext에서 관련 문서를 찾아줍니다.<br>생산에 쓴 도면과 출하 기록을 한눈에 확인하세요.</p>
+<div class="actions"><button class="cta play">▶ 제품 소개 보기　25초</button><a class="ghost" href="#product">제품 화면 ↓</a></div></div>
+<div class="art"><canvas width="1536" height="1088" aria-label="설계대, 생산 로봇, 검사 장비, 출하 차량을 연결한 업무 설명용 입체 그래픽"></canvas><div class="legend">업무 설명용 그래픽 · 좌우로 드래그해 회전<button id="motion">일시 정지</button></div></div></div></div>
+<section class="wrap" id="product"><div class="tag">제품 화면</div><h2>기록을 따라가며 확인할 대상을 찾으세요</h2>
+<div class="gallery"><div class="choices">
+<button aria-pressed="true" data-pic="tour6.png"><b>AI 에이전트</b><span>“JM-3 도면 보여줘”라고 물어보세요. 답변에서 원본을 열고, 변경된 도면을 쓴 생산 건을 확인합니다.</span></button>
+<button aria-pressed="false" data-pic="tour8.png"><b>업무 흐름</b><span>설계 변경부터 출하까지 3D로 따라갑니다. 이전 도면을 쓴 제품을 선택하면 출하 전표가 있는지 확인할 수 있습니다.</span></button>
+<button aria-pressed="false" data-pic="quality.webp"><b>품질 검사</b><span>성적서에서 읽은 측정값을 기준과 대조합니다. 담당자는 허용치를 벗어난 항목과 원본을 검토한 뒤 등록 여부를 결정합니다.</span></button>
+</div><div class="preview"><button id="expand" aria-label="제품 화면 확대"><img src="tour6.png" alt="AI 에이전트"></button><div class="row"><span>실제 제품 화면 · 가상 시연 데이터</span><button id="zoom">확대 보기 ↗</button></div></div></div></section>
+<dialog id="light"><div class="row"><b>제품 화면</b><button onclick="this.closest('dialog').close()">닫기 ✕</button></div><div class="scroll"><img alt="제품 화면 확대"></div></dialog>
+<section class="wrap" id="teams"><div class="row"><div class="tag">우리 부서에서 어떻게 쓰나요?</div>
+<div class="select" aria-label="부서 선택"><button aria-pressed="true">전체</button><button>설계</button><button>생산</button><button>품질</button><button>영업</button></div></div>
+<div class="answer" aria-live="polite"><h2 id="question">변경한 도면이 생산에 반영됐을까요?</h2><p id="explain">설계팀이 배포한 도면과 생산팀이 사용한 도면을 비교합니다. 다른 버전을 사용한 제품은 출하 전표까지 따라가며 확인합니다.</p></div></section>
+<section class="wrap" id="trust"><div class="tag">검토와 승인</div><h2>어떤 기록을 근거로 판단했나요?</h2><div class="features">
+<article><h3>원본 열람 권한</h3><p>AI 답변에서 근거 문서를 열 때 ERP 계정에 열람 권한이 있는지 확인합니다.</p></article>
+<article><h3>확인되지 않은 출하</h3><p>출하 전표를 찾지 못한 제품은 ‘미확인’으로 표시합니다. 영업팀이 실제 출하 여부를 추가로 확인할 수 있습니다.</p></article>
+<article><h3>별도 승인 절차</h3><p>입력한 사람과 승인하는 사람을 구분합니다. 검사 초안을 등록한 뒤에도 입고를 확정하려면 별도 절차가 필요합니다.</p></article></div></section><section class="wrap" id="scope"><div class="tag">도입 안내</div><h2>먼저 확인할 사항</h2>
+<details open><summary>지금 쓰는 ERP와 연결할 수 있나요?</summary><p>현재 전용 환경에서 연동을 확인한 제품은 ERPNext입니다. 다른 ERP는 별도 연동 개발이 필요합니다. 한 부서에서 조회 결과와 접근 권한을 점검한 뒤 등록 업무를 검토하는 방식으로 시작할 수 있습니다.</p></details>
+<details><summary>다른 부서의 문서도 누구나 열 수 있나요?</summary><p>원본을 열 때 ERP 계정의 권한을 확인합니다. 부서별로 공유할 진행 상태와 원본 열람 범위는 도입 전에 정합니다.</p></details>
+<details><summary>검사 기록을 승인하면 입고도 확정되나요?</summary><p>등록 승인으로 품질검사 초안을 남깁니다. 불합격 결과도 기록할 수 있으며 입고 확정에는 별도 절차가 필요합니다. 이 소개 페이지에서는 실제 ERP에 연결하거나 파일을 수집하지 않습니다.</p></details>
+<details><summary>어떤 자료로 확인했나요?</summary><p>제조 치수 검토에는 NIST와 MTC의 상자 조립 실험 자료에서 추출한 118개 검사 그룹의 측정값 4,229건을 사용했습니다. 도면 변경과 출하 사례는 별도로 만든 가상 사례입니다. 영상은 업무 설명용이며 NIST의 제품 보증을 의미하지 않습니다.</p><p><a href="https://doi.org/10.18434/T4/1503154">NIST, Design, Manufacturing, and Inspection Data for a Box Assembly (2018) ↗</a></p></details>
+</section></main><footer><div class="wrap row"><b>ERP Copilot</b><a href="#top">맨 위로 ↑</a></div></footer>
+<dialog aria-label="제품 소개 영상"><div class="row">ERP Copilot 제품 소개<button id="close">닫기 ✕</button></div><video playsinline controls poster="cover.webp" muted preload="none" src="case.mp4"></video></dialog>
+<script src="plant.js"></script><script>
+const el=s=>document.querySelector(s), cvs=el('canvas'),ctx=cvs.getContext('2d'),buttons=[...document.querySelectorAll('.select button')]
+const messages=[[el('#question').textContent,el('#explain').textContent],['승인된 도면을 언제 배포했나요?','변경 요청과 승인 기록, 배포 시각을 함께 봅니다. 승인 후 아직 배포하지 않은 도면을 실제 적용 기준과 구분합니다.'],['작업을 시작할 때 어떤 도면을 써야 했나요?','생산 시작 전에 승인과 배포를 모두 마친 도면을 작업 지시와 대조합니다. 다른 버전을 사용한 생산 건부터 확인할 수 있습니다.'],['어떤 수치가 기준을 벗어났나요?','성적서의 측정값과 단위를 허용 범위와 대조합니다. 불합격 항목은 같은 생산 묶음의 사용 이력을 찾아 재검사 범위를 정합니다.'],['이 제품을 어느 고객사에 보냈나요?','완제품 일련번호로 출하 전표를 찾습니다. 전표가 없으면 출하 여부를 미확인으로 남기고 영업 담당자가 확인합니다.']]
+let sel=-1,time=0,angle=0,last=0,pause=matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,active=true
+function paint(){ctx.setTransform(1.6,0,0,1.6,0,0);ctx.clearRect(0,0,960,680);plant(ctx,time,sel,angle,1.18,0,-24)}
+function tick(now){if(!pause&&active&&now-last>40){time+=Math.min(65,now-last)/1000;last=now;paint()}requestAnimationFrame(tick)}
+function label(){el('#motion').textContent=pause?'재생':'일시 정지'}
+buttons.forEach((b,i)=>b.onclick=()=>{sel=i-1;buttons.forEach((o,j)=>o.setAttribute('aria-pressed',i===j));el('#question').textContent=messages[i][0];el('#explain').textContent=messages[i][1];paint()})
+el('#motion').onclick=()=>{pause=!pause;label()}
+cvs.onpointerdown=e=>{drag=[e.clientX,angle];cvs.setPointerCapture(e.pointerId)}
+cvs.onpointermove=e=>{if(drag){angle=Math.max(-.4,Math.min(.4,drag[1]+(e.clientX-drag[0])*.004));paint()}}
+cvs.onlostpointercapture=cvs.onpointercancel=cvs.onpointerup=()=>drag=null
+const pics=[...document.querySelectorAll('.choices button')],pic=el('#expand img'),light=el('#light')
+pics.forEach(b=>b.onclick=()=>{pics.forEach(x=>x.setAttribute('aria-pressed',x===b));pic.src=b.dataset.pic;pic.alt=b.querySelector('b').textContent})
+el('#zoom').onclick=el('#expand').onclick=()=>{el('#light img').src=pic.src;el('#light img').alt=el('#light b').textContent=pic.alt;light.showModal();el('.scroll').scrollTo(0,0)}
+const dlg=el('dialog:not(#light)'),film=el('video')
+document.querySelectorAll('.play').forEach(b=>b.onclick=()=>{dlg.showModal();film.currentTime=0;film.play().catch(()=>{})})
+el('#close').onclick=()=>dlg.close();dlg.onclose=()=>film.pause()
+label();paint();requestAnimationFrame(tick)
+if('IntersectionObserver' in window)new IntersectionObserver(e=>active=e[0].isIntersecting).observe(cvs)
+</script></body></html>
